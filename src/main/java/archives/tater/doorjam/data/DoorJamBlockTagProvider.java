@@ -4,8 +4,8 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 
 import net.minecraft.core.HolderLookup.Provider;
+import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.level.block.Blocks;
 
 import com.google.common.collect.ImmutableMap;
 
@@ -25,22 +25,22 @@ public class DoorJamBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
 
     @Override
     protected void addTags(Provider wrapperLookup) {
-        valueLookupBuilder(DoorJamBlockTags.SLIGHT_JAMMING_CHANCE).add(
-                Blocks.EXPOSED_COPPER_DOOR,
-                Blocks.EXPOSED_COPPER_TRAPDOOR,
-                Blocks.EXPOSED_COPPER_CHEST
+        builder(DoorJamBlockTags.SLIGHT_JAMMING_CHANCE).add(
+                BlockItemIds.COPPER_DOOR.weathering().exposed(),
+                BlockItemIds.COPPER_TRAPDOOR.weathering().exposed(),
+                BlockItemIds.COPPER_CHEST.weathering().exposed()
         );
 
-        valueLookupBuilder(DoorJamBlockTags.HALF_JAMMING_CHANCE).add(
-                Blocks.WEATHERED_COPPER_DOOR,
-                Blocks.WEATHERED_COPPER_TRAPDOOR,
-                Blocks.WEATHERED_COPPER_CHEST
+        builder(DoorJamBlockTags.HALF_JAMMING_CHANCE).add(
+                BlockItemIds.COPPER_DOOR.weathering().weathered(),
+                BlockItemIds.COPPER_TRAPDOOR.weathering().weathered(),
+                BlockItemIds.COPPER_CHEST.weathering().weathered()
         );
 
-        valueLookupBuilder(DoorJamBlockTags.FULL_JAMMING_CHANCE).add(
-                Blocks.OXIDIZED_COPPER_DOOR,
-                Blocks.OXIDIZED_COPPER_TRAPDOOR,
-                Blocks.OXIDIZED_COPPER_CHEST
+        builder(DoorJamBlockTags.FULL_JAMMING_CHANCE).add(
+                BlockItemIds.COPPER_DOOR.weathering().oxidized(),
+                BlockItemIds.COPPER_TRAPDOOR.weathering().oxidized(),
+                BlockItemIds.COPPER_CHEST.weathering().oxidized()
         );
 
         COMPAT_LIST.forEach((modid, itemName) -> {

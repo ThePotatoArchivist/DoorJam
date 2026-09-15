@@ -12,6 +12,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -49,21 +50,18 @@ public class DoorJam implements ModInitializer {
 
     /**
      * Both doors and trapdoors use this code.
-     * @return if the door jammed
+     * @return interaction result to override with, if any
      */
-    public static boolean tryOpenDoor(Level level, Player player, BlockPos pos, BlockState state, BlockSetType blockSetType) {
+    public static @Nullable InteractionResult tryOpenDoor(Level level, Player player, BlockPos pos, BlockState state, BlockSetType blockSetType) {
         if (DoorJam.alwaysJam(state)) {
             DoorJam.playLockedSound(level, player, pos, blockSetType);
-        } else if (DoorJam.mayJam(state)) {
-            if (!level.isClientSide())
-                if (DoorJam.isJammed(state, level.getRandom())) {
-                    DoorJam.playLockedSound(level, null, pos, blockSetType);
-                } else {
-                    return true;
-                }
-        } else return true;
-
-        return false;
+            return InteractionResult.SUCCESS;
+        }
+        if (!DoorJam.mayJam(state)) return null;
+        if (level.isClientSide()) return InteractionResult.CONSUME;
+        if (!DoorJam.isJammed(state, level.getRandom())) return null;
+        DoorJam.playLockedSound(level, null, pos, blockSetType);
+        return InteractionResult.SUCCESS_SERVER;
     }
 
     public static boolean isJammed(BlockState state, RandomSource random){

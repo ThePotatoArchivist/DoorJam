@@ -2,10 +2,9 @@ package archives.tater.doorjam.mixin;
 
 import archives.tater.doorjam.DoorJam;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
@@ -19,10 +18,12 @@ import net.minecraft.world.phys.BlockHitResult;
 @Mixin(ChestBlock.class)
 public abstract class ChestBlockMixin {
 
-	@Inject(method = "useWithoutItem", at = @At("HEAD"), cancellable = true)
-	private void doorOverride(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit, CallbackInfoReturnable<InteractionResult> cir){
-		if (DoorJam.tryOpenDoor(level, player, pos, state, BlockSetType.COPPER)) return;
+	@WrapMethod(method = "useWithoutItem")
+	private InteractionResult doorOverride(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult, Operation<InteractionResult> original){
+		var result = DoorJam.tryOpenDoor(level, player, pos, state, BlockSetType.COPPER);
+		if (result != null) return result;
 
-		cir.setReturnValue(InteractionResult.SUCCESS);
+		var originalResult = original.call(state, level, pos, player, hitResult);
+		return originalResult == InteractionResult.SUCCESS && DoorJam.mayJam(state) ? InteractionResult.SUCCESS_SERVER : originalResult;
 	}
 }
