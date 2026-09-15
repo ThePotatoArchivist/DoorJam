@@ -17,7 +17,8 @@ public class DoorJamAltBlockTagProvider extends DoorJamBlockTagProvider {
 
         valueLookupBuilder(DoorJamBlockTags.MOST_JAMMING_CHANCE)
                 .add(Blocks.OXIDIZED_COPPER_DOOR)
-                .add(Blocks.OXIDIZED_COPPER_TRAPDOOR);
+                .add(Blocks.OXIDIZED_COPPER_TRAPDOOR)
+                .add(Blocks.OXIDIZED_COPPER_CHEST);
 
         COMPAT_LIST.forEach((modid, itemName) ->
                 getOrCreateRawBuilder(DoorJamBlockTags.MOST_JAMMING_CHANCE).addOptionalElement(Identifier.fromNamespaceAndPath(modid, "oxidized_copper_" + itemName))

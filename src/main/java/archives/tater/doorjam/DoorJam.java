@@ -17,7 +17,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -76,10 +76,9 @@ public class DoorJam implements ModInitializer {
     @Override
     public void onInitialize() {
         DoorJamBlockTags.init();
-        //noinspection OptionalGetWithoutIsPresent
         ResourceLoader.registerBuiltinPack(
                 MOST_OXIDIZED_ID,
-                FabricLoader.getInstance().getModContainer(MOD_ID).get(),
+                FabricLoader.getInstance().getModContainer(MOD_ID).orElseThrow(),
                 Component.literal("Most Oxidized"),
                 PackActivationType.NORMAL
         );
